@@ -173,13 +173,6 @@ function renderResults(results){
   emptyEl.style.display = 'none';
 }
 
-function resetList(defaultList){
-  CUSTOM_LIST = null;
-  localStorage.removeItem(STORAGE_KEY);
-  document.getElementById('stockListText').value = stockListToText(defaultList);
-  computeAndRender(defaultList);
-}
-
 async function init(){
   const statusEl = document.getElementById('loadStatus');
   let defaultList = [];
@@ -199,12 +192,15 @@ async function init(){
 
   renderUpdatedBadge();
 
-  if(!LATEST.trading_dates || LATEST.trading_dates.length === 0 || !LATEST.stocks || Object.keys(LATEST.stocks).length === 0){
+  const hasData = !!(LATEST.trading_dates && LATEST.trading_dates.length > 0 &&
+    LATEST.stocks && Object.keys(LATEST.stocks).length > 0);
+
+  if(!hasData){
     document.getElementById('emptyState').style.display = 'block';
     document.getElementById('emptyState').textContent =
       LATEST.note || '尚無資料，請確認 GitHub Actions 的資料抓取工作流程是否已成功執行過。';
     document.getElementById('resultList').style.display = 'none';
-    statusEl.textContent = '';
+    document.getElementById('summaryWrap').innerHTML = '';
   }
 
   const savedList = loadStockList();
@@ -217,7 +213,7 @@ async function init(){
   }
 
   document.getElementById('streakMode').addEventListener('change', () => {
-    computeAndRender(defaultList);
+    if(hasData) computeAndRender(defaultList);
   });
 
   document.getElementById('applyListBtn').addEventListener('click', () => {
@@ -229,12 +225,15 @@ async function init(){
     }
     CUSTOM_LIST = parsed;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-    computeAndRender(defaultList);
+    if(hasData) computeAndRender(defaultList);
     document.getElementById('editPanel').open = false;
   });
 
   document.getElementById('resetListBtn').addEventListener('click', () => {
-    resetList(defaultList);
+    CUSTOM_LIST = null;
+    localStorage.removeItem(STORAGE_KEY);
+    document.getElementById('stockListText').value = stockListToText(defaultList);
+    if(hasData) computeAndRender(defaultList);
   });
 
   document.getElementById('refreshBtn').addEventListener('click', () => {
@@ -242,7 +241,7 @@ async function init(){
   });
 
   statusEl.textContent = '';
-  computeAndRender(defaultList);
+  if(hasData) computeAndRender(defaultList);
 }
 
 init();
