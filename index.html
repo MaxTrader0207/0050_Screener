@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<title>0050 外資連買 + 融資減少 選股</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>0050 成分股選股器</h1>
+    <div class="sub">
+      外資連買 + 融資減少。資料每個交易日由 GitHub Actions 自動抓取 TWSE 三大法人買賣超（T86）與融資融券餘額（MI_MARGN），本頁只讀取預先算好的結果，開啟即用，手機瀏覽也很順。
+    </div>
+    <div id="updatedBadge" class="updated-badge"><span class="dot"></span>載入中...</div>
+  </header>
+
+  <div class="panel">
+    <h2>篩選設定</h2>
+    <div class="field">
+      <label>外資買超條件</label>
+      <select id="streakMode">
+        <option value="1">當日買超</option>
+        <option value="2">連續2日買超</option>
+        <option value="3" selected>連續3日買超</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button id="refreshBtn" class="btn-secondary" type="button">重新整理資料</button>
+    </div>
+    <div id="loadStatus" class="hint"></div>
+  </div>
+
+  <div class="panel">
+    <details id="editPanel">
+      <summary style="cursor:pointer;color:var(--accent2);font-size:13px;font-weight:600;">
+        編輯成分股清單 ▾
+      </summary>
+      <div style="margin-top:12px;">
+        <div class="field">
+          <textarea id="stockListText" spellcheck="false"></textarea>
+        </div>
+        <div class="hint">
+          格式：每行「代號,名稱」。0050 每季（3、6、9、12月）會調整成分股，正式生效名單請以
+          <a href="https://www.yuantaetfs.com/product/detail/0050/ratio" target="_blank" rel="noopener">元大投信官網持股比重</a> 為準，
+          有出入請直接修改後按「套用清單」。清單只會存在你這台裝置的瀏覽器裡（localStorage），換裝置或清瀏覽器資料需要重新設定。
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <button id="applyListBtn" type="button">套用清單</button>
+        </div>
+        <div class="field">
+          <button id="resetListBtn" class="btn-secondary" type="button">重置為預設清單</button>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h2>篩選結果</h2>
+    <div id="summaryWrap"></div>
+    <div id="resultList" class="result-list"></div>
+    <div class="empty-state" id="emptyState" style="display:none;"></div>
+    <div class="footer-note">
+      「外資買超」為 T86 表中「外資買賣超股數」（單位：股）；「融資餘額」為 MI_MARGN 表「融資今日餘額」（單位：張）。<br>
+      本工具僅整理公開資料供研究參考，不構成任何投資建議，請自行評估風險並覆核原始資料來源。
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

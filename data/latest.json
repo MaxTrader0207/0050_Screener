@@ -1,0 +1,7 @@
+{
+  "updated_at": null,
+  "trading_dates": [],
+  "stock_count": 0,
+  "stocks": {},
+  "note": "尚未執行過資料抓取。請手動觸發 GitHub Actions 的「Update 0050 screener data」工作流程（Actions 分頁 → 選擇該 workflow → Run workflow），或等待排程自動執行。"
+}
